@@ -7,6 +7,7 @@ export class AppController {
 
   @Get()
   getHello(): string {
+    console.debug('Hello');
     return this.appService.getHello();
   }
 }

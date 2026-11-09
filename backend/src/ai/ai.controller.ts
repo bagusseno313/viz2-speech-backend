@@ -63,7 +63,7 @@ export class AiController {
 
     return this.aiService.generateCaption(
       body.mode ?? 'detail',
-      body.prompt ?? 'Jelaskan gambar ini untuk pengguna tunanetra.',
+      body.prompt ?? 'Jelaskan gambar ini.',
       file,
     );
   }
@@ -122,6 +122,7 @@ export class AiController {
 
   @Post('tts')
   async synthesizeTts(@Body() body: { text?: string; language?: string }) {
+    console.debug('Creating audio...', body.text);
     if (!body.text || !body.text.trim()) {
       throw new BadRequestException('Text is required.');
     }

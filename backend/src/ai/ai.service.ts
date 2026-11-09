@@ -64,7 +64,8 @@ export class AiService {
     const model = process.env.VISION_MODEL ?? 'qwen2.5vl:7b';
     // Ollama's default generation limit can be too restrictive for captions.
     // Document mode needs substantially more room for readable OCR output.
-    const numPredict = mode === 'document' ? 2048 : mode === 'simple' ? 160 : 512;
+    const numPredict =
+      mode === 'document' ? 2048 : mode === 'simple' ? 160 : 512;
 
     const response = await axios.post(
       `${baseUrl}/api/generate`,
@@ -239,16 +240,15 @@ export class AiService {
         document:
           'Bacalah seluruh teks yang terlihat pada dokumen. Pertahankan urutan bacaan dan jelaskan struktur dokumen dengan jelas. Jangan menghilangkan bagian teks yang terbaca.',
         people:
-          'Deskripsikan orang yang terlihat, pakaian, posisi, ekspresi, dan aktivitas yang tampak. Gunakan 2 sampai 3 kalimat lengkap.',
+          'Deskripsikan orang yang terlihat, pakaian, posisi, ekspresi, dan aktivitas yang tampak. Cukup 1 kalimat.',
         environment:
-          'Deskripsikan lokasi atau lingkungan, objek utama, posisi antarobjek, dan kondisi sekitar. Gunakan 2 sampai 4 kalimat lengkap.',
-        simple:
-          'Berikan satu kalimat lengkap yang menjelaskan objek utama dan ciri paling penting yang terlihat.',
+          'Deskripsikan lokasi atau lingkungan, objek utama, posisi antarobjek, dan kondisi sekitar. Cukup 1 kalimat.',
+        simple: 'Berikan satu kalimat simpel yang menjelaskan objek utama.',
         detail:
-          'Berikan deskripsi visual yang informatif untuk pengguna tunanetra dalam 3 sampai 5 kalimat lengkap. Jelaskan objek utama, ciri fisik, posisi, latar belakang, dan hubungan antarobjek yang benar-benar terlihat. Susun kalimat secara utuh dan natural.',
+          'Berikan deskripsi visual yang informatif dalam 3 sampai 5 kalimat lengkap. Jelaskan objek utama, ciri fisik, posisi, latar belakang, dan hubungan antarobjek yang benar-benar terlihat. Susun kalimat secara utuh dan natural.',
       }[normalizedMode];
       const completionInstruction =
-        'PENTING: Tulis jawaban sampai selesai. Jangan memotong kata atau kalimat di tengah. Akhiri dengan tanda baca yang sesuai. Jangan mengarang detail yang tidak terlihat.';
+        'PENTING: Tulis jawaban sampai selesai. Jangan memotong kata atau kalimat di tengah. Akhiri dengan tanda baca yang sesuai. Jangan mengarang detail yang tidak terlihat dan jangan menyebut pengguna buta.';
 
       const result = await this.callOllamaVision(
         [systemPrompt, prompt, completionInstruction].filter(Boolean).join(' '),
